@@ -89,4 +89,33 @@ Server runs on http://localhost:3000
 1. Install ngrok: `npm install -g ngrok`
 2. Start your backend: `npm start`
 3. In another terminal: `ngrok http 3000`
-4. Use the ngrok HTTPS URL in your app:
+4. Copy the ngrok HTTPS URL (e.g., `https://abc123.ngrok.io`)
+5. Configure in your Capacitor app:
+
+#### Option A: Environment Configuration
+Create `src/environments/environment.ts`:
+```typescript
+export const environment = {
+  production: false,
+  backendUrl: 'https://abc123.ngrok.io'
+};
+```
+
+#### Option B: App Settings/Config
+Create `src/app/config/app-config.ts`:
+```typescript
+export const AppConfig = {
+  backendUrl: 'https://abc123.ngrok.io'
+};
+```
+
+#### Usage in Service
+```typescript
+import { environment } from '../environments/environment';
+
+await this.uploadService.initialize({
+  backendUrl: environment.backendUrl,
+  userId: 'user123',
+  email: 'user@example.com'
+});
+```
